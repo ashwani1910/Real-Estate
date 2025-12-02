@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunshine Homes Realty</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        header {
+            background: #003366;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background: #0055a5;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .search-section {
+            background: white;
+            padding: 20px;
+            width: 90%;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .search-section input, select {
+            padding: 10px;
+            width: 30%;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .search-section button {
+            padding: 10px 20px;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .property-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .property-card {
+            background: white;
+            width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .property-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .property-info {
+            padding: 15px;
+        }
+        .property-info h3 {
+            margin: 0;
+        }
+        .inquiry-form {
+            width: 90%;
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .inquiry-form input, .inquiry-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .inquiry-form button {
+            background: #003366;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sunshine Homes Realty</h1>
+        <p>Your dream property awaits</p>
+    </header>
+
+    <nav>
+        <a href="#listings">Listings</a>
+        <a href="#search">Search</a>
+        <a href="#contact">Inquiry</a>
+    </nav>
+
+    <section class="search-section" id="search">
+        <h2>Search Properties</h2>
+        <input type="text" id="location" placeholder="Location" />
+        <select id="type">
+            <option value="">Property Type</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Plot</option>
+        </select>
+        <select id="budget">
+            <option value="">Budget</option>
+            <option>Below ₹20 Lakhs</option>
+            <option>₹20–50 Lakhs</option>
+            <option>₹50 Lakhs–1 Cr</option>
+            <option>Above 1 Cr</option>
+        </select>
+        <button onclick="filterProperties()">Search</button>
+    </section>
+
+    <section class="property-grid" id="listings">
+        <div class="property-card" data-location="Delhi" data-type="Apartment" data-budget="50">
+            <img src="https://www.bungalowmakers.com/uploads/all/1735905498.webp" />
+            <div class="property-info">
+                <h3>2 BHK Apartment</h3>
+                <p>Location: Delhi</p>
+                <p>Price: ₹50 Lakhs</p>
+            </div>
+        </div>
+
+        <div class="property-card" data-location="Mumbai" data-type="Villa" data-budget="120">
+            <img src="https://plus.unsplash.com/premium_photo-1682377521753-58d1fd9fa5ce?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bHV4dXJ5JTIwdmlsbGF8ZW58MHx8MHx8fDA%3D" />
+            <div class="property-info">
+                <h3>Luxury Villa</h3>
+                <p>Location: Mumbai</p>
+                <p>Price: ₹1.2 Cr</p>
+            </div>
+        </div>
+
+        <div class="property-card" data-location="Bangalore" data-type="Plot" data-budget="25">
+            <img src="https://3.imimg.com/data3/OC/XW/MY-16257767/residential-plot-500x500.jpg" />
+            <div class="property-info">
+                <h3>Residential Plot</h3>
+                <p>Location: Bangalore</p>
+                <p>Price: ₹25 Lakhs</p>
+            </div>
+        </div>
+            <div class="property-card" data-location="Chennai" data-type="Apartment" data-budget="40">
+            <img src="https://media.istockphoto.com/id/1393537665/photo/modern-townhouse-design.jpg?s=612x612&w=0&k=20&c=vgQesOXDRzz0UfOZxmUtE-rFe75YgA9GvkKS8eeeumE=" />
+            <div class="property-info">
+                <h3>Modern Apartment</h3>
+                <p>Location: Chennai</p>
+                <p>Price: ₹40 Lakhs</p>
+            </div>
+        </div>
+
+        <div class="property-card" data-location="Hyderabad" data-type="Villa" data-budget="90">
+            <img src="https://imagecdn.99acres.com/media1/33273/11/665471043M-1761738173818.webp" />
+            <div class="property-info">
+                <h3>3 BHK Independent Villa</h3>
+                <p>Location: Hyderabad</p>
+                <p>Price: ₹90 Lakhs</p>
+            </div>
+        </div>
+
+
+    </section>
+    <section class="inquiry-form" id="contact">
+        <h2>Property Inquiry Form</h2>
+        <p>Please fill out the form below to request more information about a property.</p>
+
+        <input type="text" id="name" placeholder="Your Full Name" />
+        <input type="email" id="email" placeholder="Your Email Address" />
+        <input type="text" id="phone" placeholder="Phone Number" />
+        <input type="text" id="propertyId" placeholder="Property Name / ID (optional)" />
+
+        <textarea id="message" rows="6" placeholder="Describe your requirement or questions"></textarea>
+
+        <button onclick="submitForm()">Submit Inquiry</button>
+    </section>
+
+    <script>
+        function filterProperties() {
+            const location = document.getElementById("location").value.toLowerCase();
+            const type = document.getElementById("type").value;
+            const budget = document.getElementById("budget").value;
+
+            const cards = document.querySelectorAll(".property-card");
+
+            cards.forEach(card => {
+                const cardLocation = card.dataset.location.toLowerCase();
+                const cardType = card.dataset.type;
+                const cardBudget = parseInt(card.dataset.budget);
+
+                let matches = true;
+
+                if (location && !cardLocation.includes(location)) matches = false;
+                if (type && cardType !== type) matches = false;
+                if (budget) {
+                    if (budget === "Below ₹20 Lakhs" && cardBudget >= 20) matches = false;
+                    if (budget === "₹20–50 Lakhs" && (cardBudget < 20 || cardBudget > 50)) matches = false;
+                    if (budget === "₹50 Lakhs–1 Cr" && (cardBudget < 50 || cardBudget > 100)) matches = false;
+                    if (budget === "Above 1 Cr" && cardBudget <= 100) matches = false;
+                }
+
+                if (matches) card.style.display = "block";
+                else card.style.display = "none";
+            });
+        }
+
+        function submitForm() {
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const message = document.getElementById("message").value;
+
+            if (!name || !email || !message) {
+                alert("Please fill out all fields.");
+                return;
+            }
+
+            alert("Inquiry submitted successfully! We will contact you soon.");
+        }
+    </script>
+</body>
+</html>
+
+
